@@ -106,7 +106,7 @@
         
         <div class="form-group">
             <label for="clientMessage">Your Message</label>
-            <textarea id="clientMessage" placeholder="Type your message here..." required></textarea>
+            <input type="text" id="clientMessage" placeholder="Type your message here..." required />
         </div>
         
         <button type="submit" id="submitBtn">Send Message</button>
@@ -119,15 +119,13 @@
 
     if (contactForm) {
         contactForm.addEventListener('submit', async (event) => {
-            event.preventDefault(); // Browser refresh hone se rokega
+            event.preventDefault(); 
 
-            // Button par loading text set karne ke liye
             if (submitBtn) {
-                submitBtn.innerText = "Sending Message...";
+                submitBtn.innerText = "SENDING ENCRYPTED PAYLOAD...";
                 submitBtn.disabled = true;
             }
 
-            // Input fields se values nikalna
             const payload = {
                 name: document.getElementById('clientName').value,
                 email: document.getElementById('clientEmail').value,
@@ -135,7 +133,7 @@
             };
 
             try {
-                // UPDATE: Ab yeh localhost ki jagah aapke LIVE Render server par hit karega! 🚀
+                // Pointing directly to your LIVE Render server backend route 🚀
                 const response = await fetch('https://portfolio-backend-3ilg.onrender.com/api/contact', {
                     method: 'POST',
                     headers: {
@@ -148,15 +146,14 @@
 
                 if (data.success) {
                     alert("Boom! Your message has been processed via the Live Cloud Server! 🎉");
-                    contactForm.reset(); // Data submit hone ke baad fields khali karega
+                    contactForm.reset(); 
                 } else {
-                    alert("Server Error: " + data.error);
+                    alert(data.error);
                 }
             } catch (error) {
                 console.error("Link Error: ", error);
-                alert("Could not reach the live backend server. Check your internet or Render dashboard!");
+                alert("Could not connect to the cloud engine. Please check your network connection.");
             } finally {
-                // Button ko wapas pehle jaisa normal karega
                 if (submitBtn) {
                     submitBtn.innerText = "Send Message";
                     submitBtn.disabled = false;
